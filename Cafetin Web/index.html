@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cafetín Central</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Cafetín Central</h1>
+    <div id="usuarioActivo"></div>
+</header>
+
+<!-- LOGIN -->
+<section id="loginSection">
+    <div class = "login">
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="usuario" placeholder="Usuario"><br>
+        <input type="password" id="password" placeholder="Contraseña"><br>
+        <button onclick="login()">Ingresar</button>
+        <p id="loginError" class="error"></p>
+
+        <h3>Registro (Cliente)</h3>
+        <input type="text" id="nuevoUsuario" placeholder="Nuevo Usuario"><br>
+        <input type="password" id="nuevoPassword" placeholder="Nueva Contraseña"><br>
+        <button onclick="registrar()">Registrarse</button>
+        <p id="registroMensaje"></p>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+    <nav>
+        <button onclick="mostrarVista('inicio')">Inicio</button>
+        <button id="btnCatalogo" onclick="mostrarVista('catalogo')">Catálogo</button>
+        <button id="btnCaja" onclick="mostrarVista('caja')">Caja</button>
+        <button id="btnAdmin" onclick="mostrarVista('admin')">Administración</button>
+        <button onclick="logout()">Cerrar Sesión</button>
+    </nav>
+
+    <!-- INICIO -->
+    <div id="inicio" class="vista">
+        <h2>Bienvenido al Sistema Cafetín Central</h2>
+    </div>
+
+    <!-- CLIENTE -->
+    <div id="catalogo" class="vista hidden">
+        <h3>Catálogo</h3>
+        <p><strong>Tienes 150 puntos</strong></p>
+        <div id="productos" class="grid"></div>
+
+        <h3>Carrito (<span id="contador">0</span>)</h3>
+        <div id="carrito"></div>
+        <p>Subtotal: $<span id="subtotal">0</span></p>
+        <button onclick="confirmarCompra()">Confirmar Compra</button>
+
+        <h3>Historial</h3>
+        <ul id="historial"></ul> <br><br>
+    </div>
+
+    <!-- CAJA -->
+    <div id="caja" class="vista hidden">
+        <h3>Punto de Venta</h3>
+        <div id="venta"></div>
+        <p>Total: $<span id="totalCaja">0</span></p>
+        <button onclick="emitirRecibo()">Emitir Recibo</button>
+        <p id="mensajeRecibo" class="success"></p>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="vista hidden">
+        <h3>Gestión de Productos</h3>
+
+        <input type="text" id="nuevoNombre" placeholder="Nombre">
+        <input type="number" id="nuevoPrecio" placeholder="Precio">
+        <input type="text" id="nuevaImagen" placeholder="imagenes/archivo.jpg">
+        <button onclick="agregarProducto()">Agregar</button>
+        <p id="adminMensaje"></p>
+
+        <div id="listaAdmin"></div>
+    </div>
+
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
